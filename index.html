@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Movie Night Planner 🎬🍿</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<header>
+			<h1>Movie Night Planner 🎬🍿</h1>
+			<div class="user-login">
+				<input type="text" id="username-input" placeholder="Enter username" />
+				<button id="login-btn">Login</button>
+				<span id="current-user"></span>
+			</div>
+		</header>
+
+		<main>
+			<!-- Movie Suggestion Form -->
+			<section class="movie-form-section">
+				<h2>Suggest a Movie</h2>
+				<form id="movie-form">
+					<input
+						type="text"
+						id="movie-title"
+						placeholder="Movie Title"
+						required
+					/>
+
+					<select id="movie-genre" required>
+						<option value="">Select Genre</option>
+						<option>Action</option>
+						<option>Comedy</option>
+						<option>Drama</option>
+						<option>Horror</option>
+						<option>Sci-Fi</option>
+						<option>Romance</option>
+					</select>
+
+					<input
+						type="number"
+						id="movie-duration"
+						placeholder="Duration (minutes)"
+						min="1"
+						required
+					/>
+
+					<div class="platforms">
+						<label><input type="checkbox" value="Netflix" /> Netflix</label>
+						<label><input type="checkbox" value="Prime" /> Prime</label>
+						<label><input type="checkbox" value="Disney+" /> Disney+</label>
+						<label><input type="checkbox" value="YouTube" /> YouTube</label>
+					</div>
+
+					<input
+						type="number"
+						id="movie-year"
+						placeholder="Release Year"
+						min="1900"
+						max="2024"
+						required
+					/>
+
+					<button type="submit">Suggest Movie</button>
+				</form>
+			</section>
+
+			<!-- Filters & Sort -->
+			<section class="filters-section">
+				<h2>Filters & Sort</h2>
+				<div class="filters">
+					<select id="filter-genre">
+						<option value="">All Genres</option>
+						<option>Action</option>
+						<option>Comedy</option>
+						<option>Drama</option>
+						<option>Horror</option>
+						<option>Sci-Fi</option>
+						<option>Romance</option>
+					</select>
+
+					<div class="platform-filters">
+						<label><input type="checkbox" value="Netflix" /> Netflix</label>
+						<label><input type="checkbox" value="Prime" /> Prime</label>
+						<label><input type="checkbox" value="Disney+" /> Disney+</label>
+						<label><input type="checkbox" value="YouTube" /> YouTube</label>
+					</div>
+
+					<input type="text" id="search-title" placeholder="Search by Title" />
+
+					<div class="sort-buttons">
+						<button data-sort="votes">Sort by Votes</button>
+						<button data-sort="duration">Sort by Duration</button>
+					</div>
+				</div>
+			</section>
+
+			<!-- Movie List -->
+			<section class="movies-section">
+				<!-- Movie List -->
+				<section class="movies-section">
+					<h2>Suggested Movies</h2>
+					<div id="movies-container" class="movies-container">
+						<!-- Default / Featured movie card -->
+						<div class="movie-card" data-title="Inception">
+							<h3>Inception</h3>
+							<p>Genre: Sci-Fi</p>
+							<p>Duration: 148 mins</p>
+							<p>Suggested by: System</p>
+							<p>Votes: <span class="vote-count">0</span></p>
+							<button class="upvote">👍 Upvote</button>
+							<button class="downvote">👎 Downvote</button>
+							<button class="watch">▶️ Watch Now</button>
+						</div>
+					</div>
+				</section>
+			</section>
+
+			<!-- Tonight's Choice -->
+			<section class="tonight-choice">
+				<h2>Tonight's Choice 🎯</h2>
+				<button id="pick-movie-btn">Pick Tonight's Movie</button>
+				<div id="tonight-movie"></div>
+			</section>
+
+			<!-- Watch History -->
+			<section class="watch-history">
+				<h2>Watch History 📜</h2>
+				<div id="watched-container"></div>
+				<div class="stats">
+					<p>Total Watched: <span id="total-watched">0</span></p>
+					<p>Favorite Genre: <span id="favorite-genre">-</span></p>
+				</div>
+			</section>
+		</main>
+
+		<!-- Modal for movie winner -->
+		<div id="modal" class="modal">
+			<div class="modal-content">
+				<span class="close-btn">&times;</span>
+				<h2>Tonight's Movie 🎬</h2>
+				<p id="modal-movie-title"></p>
+			</div>
+		</div>
+
+		<script src="script.js"></script>
+	</body>
+</html>

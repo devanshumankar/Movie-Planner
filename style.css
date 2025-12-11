@@ -1,0 +1,315 @@
+/* Reset & Base */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+	background-color: #121212;
+	color: #e0e0e0;
+	line-height: 1.6;
+}
+
+/* Header */
+header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1rem 2rem;
+	background-color: #1f1f1f;
+	border-bottom: 2px solid #333;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+header h1 {
+	font-size: 1.8rem;
+	color: #ffcc00;
+}
+.user-login {
+	display: flex;
+	gap: 20px;
+}
+.user-login input {
+	padding: 0.4rem 0.6rem;
+	margin-right: 0.5rem;
+	border-radius: 5px;
+	border: none;
+	outline: none;
+}
+
+.user-login button {
+	padding: 0.4rem 0.8rem;
+	background-color: #ffcc00;
+	border: none;
+	border-radius: 5px;
+	cursor: pointer;
+	font-weight: bold;
+	transition: background 0.3s;
+}
+
+.user-login button:hover {
+	background-color: #e6b800;
+}
+
+/* Main Layout */
+main {
+	padding: 2rem;
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 2rem;
+}
+
+/* Section Titles */
+section h2 {
+	margin-bottom: 0.8rem;
+	color: #ffcc00;
+	text-shadow: 1px 1px 2px #000;
+}
+
+/* Movie Suggestion Form */
+#movie-form {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1rem;
+	background-color: #1e1e1e;
+	padding: 1.2rem;
+	border-radius: 12px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+#movie-form input,
+#movie-form select {
+	padding: 0.5rem;
+	border-radius: 6px;
+	border: none;
+	outline: none;
+	background-color: #2a2a2a;
+	color: #fff;
+	transition: 0.3s;
+}
+
+#movie-form input:focus,
+#movie-form select:focus {
+	box-shadow: 0 0 5px #ffcc00;
+}
+
+#movie-form button {
+	grid-column: span 2;
+	padding: 0.6rem;
+	background-color: #ffcc00;
+	color: #121212;
+	border: none;
+	border-radius: 6px;
+	font-weight: bold;
+	cursor: pointer;
+	transition: 0.3s;
+}
+
+#movie-form button:hover {
+	background-color: #e6b800;
+}
+
+.platforms label {
+	margin-right: 1rem;
+}
+
+/* Filters Section */
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+
+	gap: 2rem;
+	background-color: #1f1f1f;
+	padding: 0.8rem;
+	border-radius: 10px;
+	box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.filters input[type="text"],
+.filters select {
+	padding: 0.4rem 0.6rem;
+	border-radius: 5px;
+	border: none;
+	outline: none;
+	background-color: #2a2a2a;
+	color: #fff;
+}
+.filters input[type="text"] {
+	width: 40%;
+}
+.sort-buttons button {
+	padding: 0.3rem 0.7rem;
+	cursor: pointer;
+	border: none;
+	border-radius: 5px;
+	background-color: #ffcc00;
+	color: #121212;
+	transition: 0.3s;
+}
+
+.sort-buttons button:hover {
+	background-color: #e6b800;
+}
+
+/* Movie Cards */
+.movies-container,
+#watched-container {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	max-height: 450px;
+	overflow-y: auto;
+	padding-right: 0.5rem;
+}
+
+.movie-card {
+	background-color: #1f1f1f;
+	padding: 0.8rem;
+	border-radius: 12px;
+	width: 220px;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+	transition: transform 0.3s, box-shadow 0.3s;
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.movie-card:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 8px 12px rgba(0, 0, 0, 0.7);
+}
+.movie-card.voted {
+	background-color: rebeccapurple;
+}
+.movie-card h3 {
+	font-size: 1.2rem;
+	margin-bottom: 0.4rem;
+	color: #ffcc00;
+}
+
+.movie-card p {
+	font-size: 0.9rem;
+	margin-bottom: 0.3rem;
+}
+
+.movie-card button {
+	margin-top: 0.3rem;
+	padding: 0.3rem 0.5rem;
+	border-radius: 5px;
+	font-size: 0.85rem;
+	cursor: pointer;
+	transition: 0.3s;
+	border: none;
+}
+
+.movie-card button.upvote {
+	background-color: #4caf50;
+	color: #fff;
+	width: 100%;
+}
+.movie-card button.downvote {
+	background-color: #f44336;
+	color: #fff;
+	width: 100%;
+}
+.movie-card button.remove {
+	background-color: #777;
+	color: #fff;
+	width: 100%;
+}
+.movie-card button.watch {
+	background-color: #2196f3;
+	color: #fff;
+	width: 100%;
+}
+
+.movie-card button:hover {
+	opacity: 0.9;
+}
+
+/* Tonight's Choice */
+.tonight-choice {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+#pick-movie-btn {
+	padding: 0.6rem;
+	border: none;
+	border-radius: 8px;
+	background-color: #ffcc00;
+	color: #121212;
+	font-weight: bold;
+	cursor: pointer;
+	transition: 0.3s;
+}
+
+#pick-movie-btn:hover {
+	background-color: #e6b800;
+}
+
+/* Watch History */
+.watch-history {
+	background-color: #1e1e1e;
+	padding: 1rem;
+	border-radius: 12px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.watch-history .stats {
+	margin-top: 1rem;
+}
+
+/* Modal */
+.modal {
+	display: none;
+	position: fixed;
+	z-index: 999;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.85);
+	justify-content: center;
+	align-items: center;
+}
+
+.modal-content {
+	background-color: #1f1f1f;
+	padding: 2rem 3rem;
+	border-radius: 12px;
+	text-align: center;
+	position: relative;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+}
+
+.close-btn {
+	position: absolute;
+	top: 10px;
+	right: 15px;
+	font-size: 1.5rem;
+	cursor: pointer;
+	color: #ffcc00;
+	font-weight: bold;
+	transition: 0.3s;
+}
+
+.close-btn:hover {
+	color: #fff;
+}
+
+/* Scrollbar Styling */
+.movies-container::-webkit-scrollbar,
+#watched-container::-webkit-scrollbar {
+	width: 8px;
+}
+
+.movies-container::-webkit-scrollbar-thumb,
+#watched-container::-webkit-scrollbar-thumb {
+	background-color: #ffcc00;
+	border-radius: 4px;
+}
